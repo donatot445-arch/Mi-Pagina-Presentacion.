@@ -1,0 +1,117 @@
+ :root {
+     --ink: #111528;
+     --paper: #eef1f8;
+     --muted: #9aa3bc;
+     --line: #2a3050;
+     --amber: #f6b73c;
+ }
+ 
+ *{ box-sizing: border-box; margin: 0; }
+
+ html {scroll-behavior: smooth}
+
+ body{
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "DMsans", system-ui, sans-serif;
+    font-size: 1.65rem;
+    line-height: 1.65;
+ }
+
+ .hero, section, footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.hero { padding-top: 12vh; padding-bottom: 10vh }
+
+h1{
+    font-family: "Brricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 10px;
+    margin-top: var(--amber);
+}
+
+.role {
+    max-width: 34ch;
+    margin-top: 28px;
+    font-size: 1.3rem;
+    color: var(--muted);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px}
+
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border: 2px solid var(--amber);
+    border-radius: 10px;
+    color: var(--amber);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn.primary { background: var(--amber); color: var(--ink); }
+.btn:hover {background: var(--paper); border-color: var(--paper); color: var(--ink); }
+
+section {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-top: 1px solid var(--line);
+}
+
+h2 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 1.25rem;
+    color: var(--amber);
+} 
+
+section p+p {margin-top: 12px; }
+
+a{ color: var(--amber); }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.skills {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.skills li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: 500;
+}
+
+.method { list-style: none; padding: 0; }
+.method li {padding: 14px 0; border-bottom: 1px solid var(--line);}
+.method li:first-child {padding-top: 0; }
+.method li:last-child {border-bottom: none; }
+ 
+footer {padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 700px) {
+    section {grid-template-columns: 1fr; gap: 10px;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {scroll-behavior: auto; }
+}
